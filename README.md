@@ -1,43 +1,65 @@
 # TrustRoute 
 ## Problem statement
-Modern on-demand platforms rely on GPS-based verification to track user activity and process payouts, but this system can be misused using fake GPS tools. In the “Market Crash” scenario, around 500 fake delivery partners use spoofed locations to simulate activity and trigger real payouts, causing financial loss to the platform. This attack is highly coordinated, where multiple accounts operate from similar networks or locations, perform actions at the same time, and exploit weak GPS validation. As a result, the system fails to distinguish between genuine users and malicious actors.
+Delivery workers face unpredictable weekly risks (accidents, fraud, high-risk routes, weather issues). A fixed monthly insurance premium does not match their dynamic workload. Guidewire asks us to design a Weekly Premium Model + a platform that helps delivery workers stay informed about their risk and premiums.
 
-## Adversarial Defense & Anti-Spoofing Strategy
 
-### 1. GPS Spoofing Detection 
-- **Speed anomaly detection:**
-  If a user travels unrealistic distances in a short time -> flag as suspicious.
-- **Teleport detection:**
-  Sudden jumps between far locations without intermediate points -> mark as spoofed.
-- **Sensor mismatch validation:**
-  If GPS data shows movement but accelerometer shows no motion -> treat as fake location.
-- **Movement pattern analysis:**
-  If movement is too smooth -> flag as suspicious.
+### Personas and  Scenarios
+- **Persona 1: Raju – Swiggy Delivery Partner**
+   - Works 10–12 hours daily
+   - High-risk zones at night
+   -  Wants low, flexible premiums
+   -  Scenario: Raju’s premium increases if he works more night shifts this week.
+- **Persona 2: Kavya – Zomato Delivery Partner**
+  - Prefers morning shifts
+  - Usually low-risk
+  - Scenario: Kavya gets a lower weekly premium because her risk score is low.
+- **Persona 3: Suresh - Amazon Flex Worker**
+  - Travels long distances
+  - Roads vary in safety
+  - Scenario: Premium adjusts when he delivers in remote or unsafe areas.
 
-### 2. Fraud Ring Detection
-- **IP clustering:**
-  If multiple accounts operate from same IP or network within short time -> flag as suspicious group activity
-- **Device fingerprint similarity:**
-  if many devices use similar device configurations -> flag as fraud
-- **Synchronized activity detection:**
-  If multiple users perform actions at the same time -> flag as coordinated fraud activity
 
-### 3. False Positive Prevention
-- **Risk scoring instead of instant bans:**
-  suspicious activity increases a risk level instead of immediately blocking the user
-- **Multi-step verification:**
-  If a user is flagged -> require additional checks like OTP or live location
-- **Location tolerance handling:**
-  If a user is in a low-signal or GPS-unstable area  -> avoid strict penalties
+### Workflow
+- worker collects into the platform
+- System collects weekly data:
+  - Hours worked
+  - Zones covered
+  - Weather & traffic risk
+  - Past fraud score
+- AI risk score is calculated
+- Weekly premium is generated
+- Worker sees:
+   - Risk score
+   - Reason for premium
+   - Ways to reduce premium
+- Worker pays & gets coverage instantly
 
-### 4. Secure Architecture
-- **Server-side validation:**
-  All critical checks are verified on the server instead of trusting client-side data
-- **Payment throttling:**
-  If multiple payout requests occur in a short time -> delay transactions
-- **Behavioral tracking:**
-  If a user shows repeated suspicious patterns over time -> increase monitoring level
+### Weekly Premium Model
+- **Formula:**
+  - Weekly Premium = Base Rate + Risk Score + Fraud Score
+- **Risk Score Parameters**
+   - Night time deliveries
+   - Accident prone routes
+   - Weather
+   - Distance travelled
+- **Fraud Score Parameters**
+   - Fake location patterns
+   - Sudden abnormal route deviations
+   - Suspicious GPS behaviour
+- **Why Mobile platform?:**
+   - Delivery workers always carry smartphones
+   - Works during on road shifts
+   - Instant notifications
+    
+### AI/ML Integration
+- **Risk prediction model** → Predicts dangerous routes
+- **Premium calculation model** → Calculates based on live + historical data
+- **Fraud detection model** → Detects fake GPS, jump locations, abnormal behavior
+- **Recommendation engine** → Suggests actions to reduce next week’s premium
 
-These checks are applied continuously before validating user activity or allowing payouts.
-
-In our system, these mechanisms are applied during user activity tracking and before processing payouts to ensure only genuine users are rewarded.
+### Tech Stack
+- **Frontend:** Flutter (Mobile App)
+- **Backend:** Node.js / Java Spring Boot
+- **Database:** PostgreSQL
+- **ML:** Python, Scikit-Learn
+- **Version Control:** GitHub
