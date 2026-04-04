@@ -1,0 +1,21 @@
+<h2>Automation Triggers Dashboard</h2>
+
+<h3>Latest Trigger Outputs</h3>
+<ul>
+    <li>Weather: {{ messages.weather }}</li>
+    <li>Traffic: {{ messages.traffic }}</li>
+    <li>Accident Zone: {{ messages.accident }}</li>
+    <li>Water Logging: {{ messages.water }}</li>
+    <li>Auto Claim: {{ messages.claim }}</li>
+</ul>
+
+<hr>
+
+<h3>Trigger History</h3>
+{% for log in logs %}
+    <p>
+        <b>{{ log.trigger_name }}</b> - {{ log.message }} <br>
+        <small>{{ log.timestamp }}</small>
+    </p>
+    <hr>
+{% endfor %}

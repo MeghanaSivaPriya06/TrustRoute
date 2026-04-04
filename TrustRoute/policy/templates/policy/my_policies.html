@@ -1,0 +1,14 @@
+<h2>My Policies</h2>
+
+{% for p in policies %}
+    <div>
+        <p>Type: {{ p.policy_type }}</p>
+        <p>Start: {{ p.start_date }}</p>
+        <p>End: {{ p.end_date }}</p>
+        <p>Price: ₹{{ p.final_weekly_price }}</p>
+        <p>Status: {{ p.is_active }}</p>
+        <hr>
+    </div>
+{% empty %}
+    <p>No policies bought yet.</p>
+{% endfor %}

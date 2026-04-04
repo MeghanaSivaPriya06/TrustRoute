@@ -1,0 +1,13 @@
+<h2>Buy a Policy</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Policy Type</label>
+    <select name="policy_type">
+        <option value="standard">Standard (₹50/week)</option>
+        <option value="premium">Premium (₹80/week)</option>
+    </select>
+
+    <button type="submit">Buy Now</button>
+</form>

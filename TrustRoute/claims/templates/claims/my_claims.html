@@ -1,0 +1,15 @@
+<h2>My Claims</h2>
+
+{% for c in claims %}
+    <div>
+        <p>Policy: {{ c.policy.policy_type }}</p>
+        <p>Reason: {{ c.reason }}</p>
+        <p>Status: {{ c.status }}</p>
+        {% if c.auto_reason %}
+            <p><b>Auto-Approved Because:</b> {{ c.auto_reason }}</p>
+        {% endif %}
+        <hr>
+    </div>
+{% empty %}
+    <p>No claims yet.</p>
+{% endfor %}

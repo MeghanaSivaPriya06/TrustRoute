@@ -1,0 +1,11 @@
+<h2>Submit Claim</h2>
+
+<p>Policy: {{ policy.policy_type }}</p>
+<p>Active till: {{ policy.end_date }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="reason" placeholder="Describe the issue..." required></textarea>
+    <br><br>
+    <button type="submit">Submit Claim</button>
+</form>

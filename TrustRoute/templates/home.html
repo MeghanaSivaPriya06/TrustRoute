@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustRoute Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding-top: 60px;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 14px 25px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 TrustRoute System Running Successfully</h1>
+<p>Choose a module to begin:</p>
+
+<div class="nav-container">
+    <a href="/users/register/" class="nav-btn">Users</a>
+    <a href="/policy/" class="nav-btn">Policy</a>
+    <a href="/premium/" class="nav-btn">Premium</a>
+    <a href="/claims/" class="nav-btn">Claims</a>
+    <a href="/triggers/" class="nav-btn">Triggers</a>
+</div>
+
+
+<a href="{% url 'register_page' %}">
+    <button>Register</button>
+</a>
+
+
+<!--<a href="/users/login_page/"><button>Login</button></a>-->
+<a href="/users/login/">Login</a>
+</body>
+</html>
